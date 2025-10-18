@@ -103,3 +103,5 @@ Esta função é projetada para ser acionada por um webhook do Supabase que moni
 4.  **Cadastre um e-mail de teste:** Como você estará executando em um ambiente de teste, cadastre um e-mail de cliente que corresponda ao e-mail que você cadastrou e verificou no Resend.
 
 Depois de configurado, sempre que o status de um pedido for atualizado para `confirmed`, automaticamente a função `send-email` será ativada, e seu cliente receberá um e-mail de confirmação.
+## Schema do Banco de Dados
+![supabase-schema-ffubrrogguwiayrrchcn.png](supabase-schema-ffubrrogguwiayrrchcn.png)
