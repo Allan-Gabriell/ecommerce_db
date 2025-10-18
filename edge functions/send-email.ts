@@ -1,9 +1,3 @@
-// Para fazer uso desta função:
-//     - Você precisar criar uma conta no resend api, esta será nossa api responsável pelo envio de emails;
-//     - Você deve gerar uma api key e cadastrar na seção secrets do edge functions como RESEND_API_KEY;
-//     - você deve cadastrar um pedido com um cliente com o mesmo e-mail cadastrado no resend por que estamos rodando no estado de teste
-//     - Ao pedido trocar do estado peding para confirmed ele será enviado automaticamente;
-
 import { createClient } from "npm:@supabase/supabase-js";
 const supabaseAdmin = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"));
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");

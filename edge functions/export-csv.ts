@@ -1,15 +1,3 @@
-// Para fazer uso desta função você deve seguir os seguintes comando na sua máquina: 
-//       (linux)
-//           - FUNCTION_URL="https://ffubrrogguwiayrrchcn.supabase.co/functions/v1/export-csv"
-//           - CLIENT_ID="<ID DO SEU CLIENTE>"
-//           - ORDER_ID="<ID DO PEDIDO>"
-//           - curl -X GET   "${FUNCTION_URL}?client_id=${CLIENT_ID}&order_id=${ORDER_ID}"   -o "pedido_${ORDER_ID}_prod.csv"
-//       (Windows)
-//           - $FUNCTION_URL = "https://ffubrrogguwiayrrchcn.supabase.co/functions/v1/export-csv"
-//           - $CLIENT_ID = "<ID DO SEU CLIENTE>"
-//           - $ORDER_ID="<ID DO PEDIDO>"
-//           - Invoke-WebRequest -Uri "$FUNCTION_URL?client_id=$CLIENT_ID&order_id=$ORDER_ID" -OutFile "pedido_${ORDER_ID}_prod.csv"
-import { createClient } from "npm:@supabase/supabase-js";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
