@@ -34,6 +34,40 @@ Este repositório foi projetado para fornecer uma base sólida para a construç�
 *   `views.sql`: As nossas views foram implementadas com o intuito de trazer consultas de alta relevância e que agilizem o processo de análise de dados.
 *   `edge functions/`: Contém o código TypeScript para as Funções de Borda do Supabase.
 
+## Políticas de Segurança em Nível de Linha (RLS) em Detalhes
+
+As políticas de RLS são um recurso de segurança do PostgreSQL que permite controlar o acesso aos dados em um nível de linha. Em nosso projeto, usamos o RLS para garantir que os clientes só possam acessar e manipular seus próprios dados.
+
+### Tabela `client`
+
+*   **`customers can view their own data`**: Garante que um cliente possa visualizar apenas seus próprios dados na tabela `client`.
+    *   **Por quê?** Para garantir a privacidade e a segurança dos dados do cliente, impedindo que um cliente acesse as informações de outro.
+*   **`customers can insert their own data`**: Permite que um cliente insira seus próprios dados na tabela `client`.
+    *   **Por quê?** Para permitir que novos clientes se cadastrem no sistema.
+*   **`customers can update their own data`**: Permite que um cliente atualize apenas seus próprios dados na tabela `client`.
+    *   **Por quê?** Para permitir que os clientes atualizem suas próprias informações, sem a necessidade de intervenção de um administrador.
+
+### Tabela `ordered`
+
+*   **`allow insert ordered`**: Permite que um usuário autenticado insira um novo pedido.
+    *   **Por quê?** Para permitir que clientes autenticados possam realizar novos pedidos e impedir não autenticados.
+*   **`clients only see their orders`**: Garante que um cliente possa ver apenas seus próprios pedidos na tabela `ordered`.
+    *   **Por quê?** Para garantir que um cliente possa ver apenas o histórico de seus próprios pedidos, protegendo a privacidade de suas compras.
+
+### Tabela `ordered_item`
+
+*   **`clients only see items of their orders`**: Garante que um cliente possa ver apenas os itens de seus próprios pedidos.
+    *   **Por quê?** Para garantir que um cliente possa ver apenas os itens de seus próprios pedidos, mantendo a confidencialidade dos detalhes da compra.
+*   **`allow insert ordered item`**: Permite que um cliente insira itens em seus próprios pedidos.
+    *   **Por quê?** Para permitir que os clientes adicionem produtos aos seus carrinhos de compras (pedidos).
+
+### Tabela `product`
+
+*   **`allow view products`**: Permite que qualquer pessoa (autenticada ou não) visualize os produtos.
+    *   **Por quê?** Para permitir que qualquer cliente, mesmo que não esteja autenticado, possa ver os produtos disponíveis para compra.
+*   **`deny all management to customers`**: Impede que usuários autenticados (clientes) realizem operações de escrita (inserir, atualizar, excluir) na tabela `product`.
+    *   **Por quê?** Para impedir que clientes modifiquem, adicionem ou removam produtos do catálogo, uma ação que deve ser restrita aos administradores do sistema.
+
 ## Configuração do Supabase
 
 Para implantar este projeto em sua instância do Supabase, siga estas etapas:
